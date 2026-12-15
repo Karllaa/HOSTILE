@@ -1,0 +1,477 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>The City Speaks</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #cbf1f8;
+    color: #22211e;
+    font-family: Times New Roman, Georgia, serif;
+    overflow-x: hidden;
+}
+
+/* NAVIGATION */
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 25px 6%;
+    border-bottom: 1px solid #d3c096;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+nav a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* INTRO */
+
+header {
+    padding: 100px 8% 65px;
+    position: relative;
+}
+
+header .label {
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(65px, 12vw, 145px);
+    font-weight: normal;
+    letter-spacing: -8px;
+    line-height: .85;
+}
+
+h1 span {
+    font-style: italic;
+    margin-left: 15%;
+}
+
+.intro {
+    max-width: 400px;
+    margin: 45px 0 0 45%;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* QUOTE GALLERY */
+
+.gallery {
+    position: relative;
+    padding: 80px 8%;
+    min-height: 950px;
+}
+
+/* QUOTE CARDS */
+
+.quote {
+    position: relative;
+    max-width: 400px;
+    margin: 80px 0;
+    z-index: 2;
+}
+
+.quote .source {
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+    text-transform: uppercase;
+}
+
+.quote p {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    line-height: 1.2;
+}
+
+.quote small {
+    display: block;
+    margin-top: 20px;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.q1 {
+    margin-left: 5%;
+}
+
+.q2 {
+    margin-left: 55%;
+    transform: fixed;
+}
+
+.q2 p {
+    font-family: Comfortaa;
+    font-size: 20px;
+}
+
+.q3 {
+    margin-left: 18%;
+    max-width: 500px;
+}
+
+.q3 p {
+    font-family: Amethysta, serif;
+    font-size: 15
+    px;
+}
+
+.q4 {
+    margin-left: 0%;
+}
+
+.q4 p {
+    font-family: Astralaga;
+    font-size: 20px;
+}
+.q5 {
+    margin-left: 80%;
+}
+.q5 p { 
+    font-family: Merriweather;
+    font-size: 18px;
+}
+/* DECORATIVE SHAPES */
+
+.circle {
+    position: absolute;
+    width: 180px;
+    height: 190px;
+    border: 1px solid #bc4937;
+    border-radius: 60%;
+    top: 130px;
+    right: 12%;
+    transform: rotate(-20deg);
+}
+
+.circle::after {
+    content: "";
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    border: 1px solid #bc4937;
+    border-radius: 50%;
+    top: 15px;
+    left: 25px;
+}
+
+.curve {
+    position: relative;
+    width: 260px;
+    height: 150px;
+    border: 2px solid #bc4937;
+    border-color: #bc4937 transparent transparent transparent;
+    border-radius: 50%;
+    top: 400px;
+    right: 10%;
+    transform: rotate(35deg);
+}
+
+/* VIDEO SECTION */
+
+.videos {
+    background: #2a3662;
+    color: #eeeae0;
+    padding: 90px 8%;
+}
+
+.videos h2 {
+    font-family: Georgia, Times, serif;
+    font-weight: normal;
+    font-size: clamp(50px, 8vw, 95px);
+    margin-bottom: 50px;
+}
+
+.video-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 0;
+    border-top: 1px solid #68665e;
+    color: inherit;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.video-link h3 {
+    font-size: clamp(20px, 4vw, 35px);
+    font-weight: normal;
+}
+
+.video-link span {
+    font-size: 12px;
+    color: #bc4937;
+}
+
+.video-link:hover {
+    padding-left: 20px;
+    color: #bc4937;
+}
+
+.footer {
+   
+    color: #000000;
+    padding: 10px 8%;
+    text-align: left;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+/* MOBILE */
+
+@media(max-width: 650px) {
+
+    header {
+        padding-top: 90px;
+    }
+
+    h1 {
+        letter-spacing: -4px;
+    }
+
+    .intro {
+        margin-left: 10%;
+    }
+
+    .gallery {
+        padding: 40px 7%;
+    }
+
+    .quote,
+    .q1,
+    .q2,
+    .q3,
+    .q4 {
+        margin: 100px 0;
+        transform: none;
+    }
+
+    .circle {
+        width: 100px;
+        height: 100px;
+    }
+
+    .signature {
+        position: relative;
+        top: auto;
+        left: auto;
+        margin: 40px;
+    }
+
+    .curve {
+        display: none;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <div>THE CITY SPEAKS.</div>
+    <a href="#quotes">QUOTES</a>
+    <a href="#videos">WATCH / LISTEN ↗</a>
+    <a href="index.html">HOME</a>
+</nav>
+
+
+<!-- INTRO -->
+
+<header>
+
+    <p class="label">NEW YORK CITY / PUBLIC SPACE / VOICES</p>
+
+    <h1>
+        The city
+        <span>speaks.</span>
+    </h1>
+
+    <p class="intro">
+        A collection of thoughts, perspectives,
+        and conversations surrounding architecture,
+        public space, and the people who inhabit it.
+    </p>
+
+</header>
+
+
+<!-- QUOTE GALLERY -->
+
+<section class="gallery" id="quotes">
+
+    <div class="circle"></div>
+
+    <!-- QUOTE 1 -->
+
+    <div class="quote q1">
+        <div class="source">01 / A PERSPECTIVE</div>
+
+        <p>
+            “The irony that some public spaces actively discourage public use 
+            should not be lost on anyone,”
+        </p>
+
+        <small>— Jerold S. Kayden, a Harvard University professor of urban planning and design / New York Times</small>
+    </div>
+ <!-- QUOTE 2 -->
+
+    <div class="quote q2">
+        <div class="source">02 / East 70th Street</div>
+
+        <p>
+            “The park is loved and appreciated by the community, and we have 
+            through the years made many improvements 
+            to make it even more accessible and welcoming,”
+        </p>
+
+        <small>— William C. Rudin, the chief executive and co-chairman of the Rudin Management Company / New York Times</small>
+    </div>
+
+
+    <!-- QUOTE 3 -->
+
+    <div class="quote q3">
+        <div class="source">03 / SOCIETY</div>
+
+        <p>
+            "How can we have gone so wrong as a society that we don’t care when fellow humans are forced to live on the streets 
+            because of rents that are so high that only people with relatively high salaries can afford them? 
+            $2980 is the median rent for 1 bedroom apartments now, which means landlords will not rent to prospective tenant(s) 
+            making less than approx $120,000 a year. Yet we judge those who can’t make this “minimum” salary, who don’t have family 
+            to help them out with rent payments (like with a lot of young New Yorkers nowadays whose parents elsewhere subsidize their rent), who end up 
+            being homeless in this very expensive city for various reasons. Humans have lost empathy, compassion, any sense of 
+            what’s morally right or wrong — when as architects and owners they do these things, when more importantly the tenants of the buildings condone 
+            these, and when we as the public go along with these behaviors without feeling outrage. What’s wrong with allowing homeless people 
+            to take a little bit of rest at night when most tenants would be sleeping anyway? I have about 9 homeless white males and females sleeping 
+            on my block as a group in the East Village currently.
+
+
+            It makes me sad to see that in one of the richest cities on the planet. And how far have we sunk when we can’t allow 
+            the elderly, tired, disabled a space to sit and get a few minutes of rest in “public spaces”."
+        </p>
+
+        <small>— ABly / New York Times Article Comment</small>
+
+    </div>
+
+
+    <div class="curve"></div>
+
+
+    <!-- QUOTE 4 -->
+
+    <div class="quote q4">
+        <div class="source">04 / Postmodernism</div>
+
+        <p>
+           "Postmodernism was born out of several ideas. It was a departure from the orderly and mechanistic purity of 
+            Modernism with its belief that architecture could be communicative, ornamented, and referential."
+        </p>
+
+        <small>— Katie Horak/ Partly Modern and Partly “Other”: Architecture of the 1990s</small>
+    </div>
+<div class="quote q5">
+        <div class="source">05 / Stablishment</div>
+
+        <p> 
+            "Oscar Newman uses design to further privatization. His theory of design is that families, or households 
+            need their own private space, the more people who have a claim on a territory feel 
+            less of individual rights to it. Through design, Newman aims to decrease crime. How? By separating people 
+            further into their own units, limiting community spaces and shared resources."
+        </p>
+        <small>— Cora Clum/ Hostile City The Not-so-Hidden and Hidden Hostile design of New York City</small>
+</section>
+
+
+<!-- VIDEO LINKS -->
+
+<section class="videos" id="videos">
+
+    <p class="label">FURTHER EXPLORATION</p>
+
+    <h2>
+        Watch.<br>
+        Listen.<br>
+    </h2>
+
+
+    <a class="video-link"
+       href="https://www.tiktok.com/t/ZPF6RkVtC/"
+       target="_blank">
+
+        <h3>01. The architecture of exclusion</h3>
+        <span>WATCH ↗</span>
+
+    </a>
+
+
+    <a class="video-link"
+       href="https://www.tiktok.com/@palischka/video/7401210464102796576?is_from_webapp=1&sender_device=pc"
+       target="_blank">
+
+        <h3>02. Who owns public space?</h3>
+        <span>WATCH ↗</span>
+
+    </a>
+
+
+    <a class="video-link"
+       href="https://www.tiktok.com/@thegraduatecenter/video/7646400441441324319?is_from_webapp=1&sender_device=pc"
+       target="_blank">
+
+        <h3>03. The changing face of NYC</h3>
+        <span>WATCH ↗</span>
+
+    </a>
+
+
+    <a class="video-link"
+       href="https://www.tiktok.com/@nellroberts19627/video/7302819454348561710?is_from_webapp=1&sender_device=pc"
+       target="_blank">
+
+        <h3>04. Utilizing NYC Architecture</h3>
+        <span>WATCH ↗</span>
+    </a>
+
+    <a class="video-link"
+       href="https://www.tiktok.com/@thetonytallarico/video/7381156700218281259?is_from_webapp=1&sender_device=pc"
+       target="_blank">
+
+        <h3>05. Immoral Design</h3>
+        <span>WATCH ↗</span>
+    </a>
+</section>
+
+<section class="footer">
+ <footer>
+    <p>
+          2026 Hostile Architecture. Art & Activism</p>
+          <small> Hanuel Lee & Karla Báez</small>
+    </footer>
+</footer>
+        </p>
+          
+</section>
+
+</body>
+</html>

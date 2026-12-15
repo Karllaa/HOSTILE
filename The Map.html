@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Map</title>
+
+    <link rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: content-box;
+        }
+
+        body {
+            font-family: 'Times New Roman', Times;
+        }
+
+        #map {
+            width: 100%;
+            height: 100vh;
+            .leaflet-tile {
+    filter: grayscale(100%) contrast(105%);
+}
+        }
+        
+    </style>
+</head>
+
+<body>
+
+<div id="map"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+
+// Create map centered between Manhattan and the Bronx
+const map = L.map('map', {
+    zoomControl: true
+}).setView([40.815, -73.925], 12);
+
+// Simple street map
+L.tileLayer(
+    'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+    {
+        attribution: '&copy; OpenStreetMap contributors',
+        maxZoom: 400
+    }
+).addTo(map);
+
+// Location pins
+const locations = [
+
+    {
+        name: "Hunts Point Bx5",
+        area: "The Bronx",
+        coords: [40.8128, -73.8896]
+    },
+    {
+        name: "Hunts Point Bx6",
+        area: "The Bronx",
+        coords: [40.8128, -73.8896]
+    },
+
+    {
+        name: "Hunts Point Bx7",
+        area: "The Bronx",
+        coords: [40.8128, -73.8896]
+    },
+];
+
+const beigeIcon = L.divIcon({
+    className: '',
+    html: `
+        <div style="
+            width: 14px;
+            height: 14px;
+            background: #bc4937;
+            border-radius: 70%;
+        "></div>
+    `,
+    iconSize: [14, 14],
+    iconAnchor: [7, 7]
+});
+locations.forEach(location => {
+
+    L.marker(location.coords, {
+        icon: beigeIcon
+    })
+    .addTo(map)
+    .bindPopup(`
+        <b>${location.name}</b><br>
+        ${location.area}
+    `);
+
+});
+</script>
+
+</body>
+</html>
