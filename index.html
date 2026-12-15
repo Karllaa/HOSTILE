@@ -1,0 +1,506 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HOSTILE</title>
+
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-snap-type: y inline proximity;
+}
+
+body {
+    background: url("https://i.pinimg.com/474x/3f/cd/d3/3fcdd3b70c8f119cabeff88043d0e7b1.jpg") fixed;
+    color: #3a3a25;
+    font-family: 'Times New Roman', Times;
+}
+
+section {
+    min-height: 100vh;
+    position: relative;
+    scroll-snap-align: start;
+    overflow: scroll;
+}
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 22px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    background: rgba(246, 230, 175, 0.85);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(104, 57, 57, 0.1);
+    scroll-snap-align: end;
+}
+
+.logo {
+    font-weight: 900;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+nav a {
+    color: #1a1a19;
+    text-decoration: none;
+    font-size: 11px;
+    margin-left: 25px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    min-height: 100vh;
+    background: #ead484;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 12%;
+}
+
+.hero-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 35px;
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(75px, 13vw, 180px);
+    line-height: .78;
+    letter-spacing: -12px;
+    font-weight: normal;
+    text-transform: uppercase;
+}
+
+.hero h1 span {
+    display: block;
+    margin-left: 12%;
+    font-style: italic;
+}
+
+.hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-top: 70px;
+    gap: 30px;
+}
+
+.hero-bottom p {
+    max-width: 350px;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.scroll {
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.photo-section {
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: end;
+    padding: 8%;
+    color: rgb(140, 54, 0);
+}
+
+.photo-section::before {
+
+    position: absolute;
+    inset: 0;
+}
+
+.photo-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+}
+
+.photo-content h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(55px, 9vw, 115px);
+    font-weight: normal;
+    line-height: .9;
+    letter-spacing: -5px;
+}
+
+.photo-content p {
+    max-width: 500px;
+    line-height: 1.8;
+    font-size: 15px;
+    margin-top: 25px;
+}
+.modern {
+    background: #e9e7e0;
+    padding: 12% 8%;
+}
+
+.modern .label {
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+.modern h2 {
+    font-size: clamp(65px, 12vw, 155px);
+    letter-spacing: -10px;
+    line-height: .82;
+    font-weight: 500;
+    margin-top: 65px;
+}
+
+.modern h2 span {
+    display: block;
+    margin-left: 18%;
+}
+
+.modern-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    margin-top: 80px;
+}
+
+.modern-info p {
+    max-width: 400px;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* =========================
+   FINAL SECTION
+========================= */
+
+.final {
+    min-height: 100vh;
+    background: #9bb9bf;
+    color: #1e3159;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 10%;
+}
+
+.final .label {
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+.final h2 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-size: clamp(65px, 12vw, 155px);
+    line-height: .85;
+    letter-spacing: -8px;
+    margin: 45px 0;
+}
+
+.final p {
+    max-width: 500px;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.final a {
+    color: #1e3159;
+    margin-top: 35px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    padding: 30px 8%;
+    background: #20201e;
+    color: #a69f89;
+    font-size: 10px;
+    letter-spacing: 2px;
+    a {
+    color: #c2185b;
+    text-decoration: none;
+}
+
+a:visited {
+    color: #c2185b;
+}
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width: 700px) {
+
+    nav {
+        padding: 18px 5%;
+    }
+
+    nav a {
+        margin-left: 9px;
+        font-size: 9px;
+    }
+
+    .hero {
+        padding: 10%;
+    }
+
+    .hero h1 {
+        letter-spacing: -5px;
+    }
+
+    .hero-bottom {
+        flex-direction: column;
+        align-items: start;
+    }
+
+    .editorial {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .nineties h2,
+    .modern h2,
+    .transition h2,
+    .final h2 {
+        letter-spacing: -4px;
+    }
+
+    .modern-info {
+        flex-direction: column;
+    }
+
+    .photo-section {
+        padding: 10%;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <div class="logo">HOSTILE</div>
+    <div class="navigation-links">
+        <a href="Social Attitude.html">Social attitude</a>
+        <a href="The Map.html">The map</a>
+    </div>
+</nav>
+
+
+<!-- 01. OPENING -->
+
+<section class="hero" id="home">
+
+    <div class="reveal">
+
+        <p class="hero-label">
+            NEW YORK CITY
+        </p>
+
+        <h1>
+            The right
+            <span>to sit.</span>
+        </h1>
+
+        <div class="hero-bottom">
+
+            <p>
+                Hostile architecture lives in and operates under intentional ambiguity. 
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- 02. ARCHITECTURAL PHOTOGRAPH -->
+
+<section class="photo-section archive" id="archive">
+
+    <div class="photo-content reveal">
+
+        <p>01 / THE CITY AS A DESIGN</p>
+
+        <h2>
+            Who gets<br>
+            to occupy it?
+        </h2>
+
+        <p>
+            The contradiction of hostile architecture abides in 
+            the attitude 
+            in which these designs are brought into these spaces.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- 06. MODERN DESIGN -->
+
+<section class="modern" id="modern">
+
+    <div class="reveal">
+
+        <p class="label">04 / THE CONTEMPORARY CITY</p>
+
+        <h2>
+            Modernity.
+            <span>Exclusion?</span>
+        </h2>
+
+        <div class="modern-info">
+
+            <p>
+                Clean lines. Minimalist forms.
+                Carefully considered spaces.
+                But modern design also raises questions
+                about accessibility and public inclusion.
+            </p>
+
+            <p>
+                Is the purpose of urban furniture to
+                accommodate people, or to manage how
+                they occupy public environments?
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- 07. MODERN PHOTOGRAPH -->
+
+<section class="photo-section present">
+
+    <div class="photo-content reveal">
+
+        <p>05 / THE PRESENT</p>
+
+        <h2>
+            Comfort<br>
+            or control?
+        </h2>
+
+        <p>
+            Look closer at the details of contemporary
+            seating and urban infrastructure.
+            What do these structures communicate?
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- 08. CONCLUSION -->
+
+<section class="final" id="question">
+
+    <div class="reveal">
+
+        <p class="label">06 / THE BIGGER QUESTION</p>
+
+        <h2>
+            Who is<br>
+            the city<br>
+            really for?
+        </h2>
+
+        <p>
+            Public space should invite people to exist
+            within it, not simply pass through it.
+
+            When architecture determines who can stay,
+            rest, and gather, it becomes more than
+            design. It becomes a reflection of society.
+        </p>
+
+        <a href="#home">↑ RETURN TO THE BEGINNING</a>
+
+    </div>
+
+</section>
+
+
+<footer>
+    <p>
+          2026 Hostile Architecture. Art & Activism</p>
+          <small> Hanuel Lee & Karla Báez</small>
+    <p></p>
+          <small> <a href="References.html">References</a> </small>
+</footer>
+
+
+<script>
+
+/* TEXT REVEAL ANIMATION */
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+        }
+
+    });
+
+}, {
+    threshold: 0.2
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+</script>
+
+</body>
+</html>
