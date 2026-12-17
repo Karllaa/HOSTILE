@@ -23,11 +23,30 @@
         #map {
             width: 100%;
             height: 100vh;
-            .leaflet-tile {
-    filter: grayscale(100%) contrast(105%);
-}
         }
-        
+
+        .leaflet-tile {
+            filter: grayscale(100%) contrast(105%);
+        }
+
+        .leaflet-popup-content {
+            font-family: 'Times New Roman', Times;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .leaflet-popup-content img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .leaflet-popup-content a {
+            color: #bc4937;
+            text-decoration: none;
+            font-weight: bold;
+        }
     </style>
 </head>
 
@@ -49,7 +68,7 @@ L.tileLayer(
     'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
     {
         attribution: '&copy; OpenStreetMap contributors',
-        maxZoom: 400
+        maxZoom: 19
     }
 ).addTo(map);
 
@@ -59,21 +78,46 @@ const locations = [
     {
         name: "Hunts Point Bx5",
         area: "The Bronx",
-        coords: [40.8128, -73.8896]
-    },
-    {
-        name: "Hunts Point Bx6",
-        area: "The Bronx",
-        coords: [40.8128, -73.8896]
+        coords: [40.8208004, -73.8908065],
+        image: "Hunts Point Ave. Bx5.jpeg",
+        link: "https://drive.google.com/file/d/1OuxAEXqIIF9s-AulyIvVEC1zz-xJFnyi/view?usp=drive_link"
     },
 
     {
-        name: "Hunts Point Bx7",
-        area: "The Bronx",
-        coords: [40.8128, -73.8896]
+        name: "499 Park Ave",
+        area: "Manhattan",
+        coords: [40.7625321, -73.9695989],
+        image: "499 Park Ave Manhattan.jpg",
+        link: "https://drive.google.com/file/d/1nT7FvVts3-dKSghS2toJPhdQit0bqnzK/view?usp=drive_link"
     },
+
+    {
+        name: "240 W 40th St",
+        area: "Manhattan",
+        coords: [40.755104064941406, -73.98872375488281],
+        image: "240 W 40th St, New York, NY 10018.JPG",
+        link: "https://drive.google.com/file/d/1AX-HunxGOgY-fW9TqANtpDMDVmbq5zpl/view?usp=drive_link"
+    },
+
+    {
+        name: "348 Douglas St",
+        area: "Brooklyn",
+        coords: [40.6791087, -73.9815478],
+        image: "348 Douglass St Brooklyn.JPG",
+        link: "https://drive.google.com/file/d/15_ocSDJOhcKoDH8RqKl6FRHquMHhNDBX/view?usp=drive_link"
+    },
+
+    {
+        name: "Steinway St, Astoria",
+        area: "Queens",
+        coords: [40.77653503417969, -73.90155792236328],
+        image: "Steinway St Queen 3.JPG",
+        link: "https://drive.google.com/file/d/1GuDoGkOz4YblJzgEGWwykPedC4LmRw3a/view?usp=drive_link"
+    }
+
 ];
 
+// Pin design
 const beigeIcon = L.divIcon({
     className: '',
     html: `
@@ -87,6 +131,8 @@ const beigeIcon = L.divIcon({
     iconSize: [14, 14],
     iconAnchor: [7, 7]
 });
+
+// Add pins and popups
 locations.forEach(location => {
 
     L.marker(location.coords, {
@@ -94,11 +140,32 @@ locations.forEach(location => {
     })
     .addTo(map)
     .bindPopup(`
-        <b>${location.name}</b><br>
-        ${location.area}
+        <div style="width: 200px; font-family: Times New Roman;">
+
+            <b>${location.name}</b><br>
+            ${location.area}
+
+            <br><br>
+
+            <img
+                src="${location.image}"
+                alt="${location.name}"
+                onerror="this.style.display='none'"
+            >
+
+            <br>
+
+            <a href="${location.link}"
+               target="_blank"
+               rel="noopener noreferrer">
+                View More ↗
+            </a>
+
+        </div>
     `);
 
 });
+
 </script>
 
 </body>
